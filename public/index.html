@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Librería</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="glass fade-in">
+        <div class="logo">
+            <h2 style="color: var(--primary-color);">Librería</h2>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Ventas</a>
+            <a href="inventory.html">Inventario</a>
+            <a href="reports.html">Reportes</a>
+            <a href="login.html" id="logoutBtn">Cerrar Sesión</a>
+        </div>
+        <div class="user-info">
+            <span id="displayUsername" style="font-weight: 600;">Admin</span>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+        <div class="pos-container">
+            <!-- Product Section -->
+            <section>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1>Venta de Productos</h1>
+                    <div class="search-box glass" style="padding: 0.5rem; border-radius: 8px;">
+                        <input type="text" id="productSearch" placeholder="Buscar productos..." style="border: none; background: transparent; width: 250px;">
+                    </div>
+                </div>
+                
+                <div class="product-grid" id="productGrid">
+                    <!-- Products will be loaded here via JS -->
+                    <div class="glass card" style="text-align: center; padding: 3rem;">
+                        <p>Cargando productos...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <aside class="glass card cart-sidebar">
+                <h3>Carrito de Ventas</h3>
+                <div class="cart-items" id="cartItems">
+                    <p style="text-align: center; color: var(--text-muted); margin-top: 2rem;">El carrito está vacío</p>
+                </div>
+                <div class="cart-summary" style="border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span>Total:</span>
+                        <span id="cartTotal" style="font-size: 1.5rem; font-weight: 700; color: var(--secondary-color);">Bs 0.00</span>
+                    </div>
+                    <button id="checkoutBtn" class="btn btn-primary" style="width: 100%;">Finalizar Venta</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check Auth
+        if (!localStorage.getItem('token')) {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('displayUsername').textContent = localStorage.getItem('username');
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.clear();
+        });
+
+        // Dashboard logic is in app.js for better organization
+        // But initialized here
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            initCart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sistema de Librería</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="glass fade-in">
+        <div class="logo">
+            <h2 style="color: var(--primary-color);">Librería Estelar</h2>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Ventas</a>
+            <a href="inventory.html">Inventario</a>
+            <a href="reports.html">Reportes</a>
+            <a href="login.html" id="logoutBtn">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in">
+        <h1>Análisis y Reportes</h1>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2rem 0;">
+            <div class="glass card" style="text-align: center;">
+                <h3 style="color: var(--text-muted);">Total Ventas</h3>
+                <p id="statTotalSales" style="font-size: 2rem; font-weight: 700; color: var(--secondary-color); margin-top: 1rem;">Bs 0.00</p>
+            </div>
+            <div class="glass card" style="text-align: center;">
+                <h3 style="color: var(--text-muted);">Pedidos Procesados</h3>
+                <p id="statTotalOrders" style="font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-top: 1rem;">0</p>
+            </div>
+            <div class="glass card" style="text-align: center;">
+                <h3 style="color: var(--text-muted);">Menor Stock</h3>
+                <p id="statLowStock" style="font-size: 1.2rem; font-weight: 600; margin-top: 1rem;">Ninguno</p>
+            </div>
+        </div>
+
+        <div class="glass card">
+            <h3>Historial de Ventas</h3>
+            <table style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 1.5rem;">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--glass-border); color: var(--text-muted);">
+                        <th style="padding: 1rem;">ID Venta</th>
+                        <th style="padding: 1rem;">Vendedor</th>
+                        <th style="padding: 1rem;">Productos</th>
+                        <th style="padding: 1rem;">Fecha</th>
+                        <th style="padding: 1rem;">Monto Total</th>
+                    </tr>
+                </thead>
+                <tbody id="reportsTable">
+                    <!-- Data injected by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if (!localStorage.getItem('token')) window.location.href = 'login.html';
+        document.addEventListener('DOMContentLoaded', loadReports);
+    </script>
+</body>
+</html>
